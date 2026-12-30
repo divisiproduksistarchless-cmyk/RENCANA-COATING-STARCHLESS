@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rencana Coating Starchless — Divisi Processing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #f2f9ff;
+      --bg-cream: #fffdf5;
+      --card: #ffffff;
+      --ink: #0f2942;
+      --muted: #526b82;
+      --teal: #00a896;
+      --teal-dark: #028090;
+      --amber: #ffb703;
+      --coral: #fb5607;
+      --indigo: #3a86ff;
+      --mint-soft: #e0fbf6;
+      --amber-soft: #fff4d6;
+      --coral-soft: #ffe8de;
+      --border: #dcebf7;
+      --shadow: 0 12px 30px rgba(15, 41, 66, 0.08);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(0, 168, 150, 0.14), transparent 36%),
+        radial-gradient(circle at 92% 12%, rgba(255, 183, 3, 0.18), transparent 34%),
+        radial-gradient(circle at 80% 85%, rgba(58, 134, 255, 0.12), transparent 40%),
+        linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-cream) 100%);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 24px 18px 64px;
+    }
+
+    /* Hero Header */
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.45fr 0.75fr;
+      gap: 20px;
+      align-items: center;
+      background: linear-gradient(125deg, #00a896 0%, #028090 48%, #3a86ff 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 28px 32px;
+      box-shadow: 0 18px 40px rgba(2, 128, 144, 0.25);
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 183, 3, 0.22);
+      right: -60px;
+      bottom: -90px;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #80ffdb;
+      box-shadow: 0 0 10px #80ffdb;
+      animation: pulseDot 1.6s infinite;
+    }
+    .dot.offline { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    h1 {
+      font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.08;
+      margin: 12px 0 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      opacity: 0.94;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #162638;
+      box-shadow: 0 8px 18px rgba(255, 183, 3, 0.35);
+    }
+    .btn-coral {
+      background: var(--coral);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(251, 86, 7, 0.3);
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
+
+    /* Animated T-Rex Stage */
+    .trex-stage {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: 24px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .trex-bubble {
+      background: #fff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
+    .trex-svg {
+      width: 190px;
+      height: 138px;
+      overflow: visible;
+    }
+
+    .trex-body-group {
+      transform-origin: 105px 95px;
+      animation: trexBreath 1.8s ease-in-out infinite;
+    }
+
+    .trex-tail {
+      transform-origin: 68px 86px;
+      animation: trexTail 1.4s ease-in-out infinite;
+    }
+
+    .trex-leg-left {
+      transform-origin: 96px 96px;
+      animation: trexStepL 0.9s ease-in-out infinite;
+    }
+
+    .trex-leg-right {
+      transform-origin: 122px 96px;
+      animation: trexStepR 0.9s ease-in-out infinite;
+    }
+
+    .trex-eye {
+      transform-origin: 144px 36px;
+      animation: trexBlink 3.8s infinite;
+    }
+
+    .paused .trex-body-group,
+    .paused .trex-tail,
+    .paused .trex-leg-left,
+    .paused .trex-leg-right,
+    .paused .trex-eye {
+      animation-play-state: paused !important;
+    }
+
+    .trex-happy .trex-body-group {
+      animation: trexJump 0.55s ease-in-out 3 !important;
+    }
+
+    @keyframes trexBreath {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-3px) rotate(1.2deg); }
+    }
+    @keyframes trexTail {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-9deg); }
+    }
+    @keyframes trexStepL {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes trexStepR {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes trexBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes trexJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-16px) scale(1.04); }
+    }
+
+    .trex-toggle {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin: 20px 0;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .kpi-teal::before { background: linear-gradient(90deg, var(--teal), #52b788); }
+    .kpi-amber::before { background: linear-gradient(90deg, var(--amber), #ffd166); }
+    .kpi-coral::before { background: linear-gradient(90deg, var(--coral), #ff9f1c); }
+    .kpi-indigo::before { background: linear-gradient(90deg, var(--indigo), #4cc9f0); }
+
+    .kpi-label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-family: 'Fredoka', sans-serif; font-size: 30px; margin: 6px 0 2px; font-variant-numeric: tabular-nums; }
+    .kpi-note { font-size: 12px; color: var(--muted); }
+
+    /* Cards & Form */
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: var(--teal-dark);
+    }
+
+    .form-sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .section-box {
+      background: #f8fcff;
+      border: 1.5px solid #e1effa;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .section-box.amber-box { background: #fffdf5; border-color: #ffe8a3; }
+    .section-box.coral-box { background: #fff8f5; border-color: #ffd7c4; }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0 0 12px;
+      color: var(--teal-dark);
+    }
+    .amber-box .section-title { color: #b57c00; }
+    .coral-box .section-title { color: #c83e00; }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field-full { grid-column: 1 / -1; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cfe2f2;
+      background: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.16);
+    }
+    input[readonly] {
+      background: #eef8f6;
+      font-weight: 800;
+      color: var(--teal-dark);
+    }
+
+    .form-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    /* Toolbar & Table */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .toolbar input, .toolbar select { width: auto; min-width: 190px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      min-width: 1180px;
+    }
+
+    thead th {
+      background: linear-gradient(180deg, #028090 0%, #00a896 100%);
+      color: #fff;
+      font-weight: 700;
+      padding: 10px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      text-align: center;
+      white-space: nowrap;
+    }
+    thead tr:nth-child(2) th {
+      background: #0f4c5c;
+      font-size: 12px;
+    }
+
+    tbody td {
+      padding: 10px 10px;
+      border-bottom: 1px solid #e6f0f8;
+      border-right: 1px solid #f0f6fb;
+      text-align: center;
+      vertical-align: middle;
+    }
+    tbody tr:nth-child(even) { background: #f9fcff; }
+    tbody tr:hover { background: #e9fbf7; }
+
+    .td-left { text-align: left !important; font-weight: 600; }
+    .td-total { font-weight: 800; color: var(--teal-dark); background: #eefbf8 !important; }
+
+    /* Guide & Modal */
+    details {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+    }
+    summary {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--teal-dark);
+    }
+    pre {
+      background: #0f2942;
+      color: #e2f1ff;
+      padding: 14px;
+      border-radius: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 13px 18px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 999;
+      max-width: 360px;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .form-sections { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <div class="hero-badge">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Apps Script Terhubung</span>
+        </div>
+        <h1>RENCANA COATING STARCHLESS</h1>
+        <p class="hero-sub">
+          DIVISI PROCESSING — Input rencana &amp; realisasi coating harian (S1, S2, S3), sinkronisasi otomatis ke Google Apps Script, dan siap di-deploy ke GitHub Pages.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-amber" onclick="syncFromSheet()">↻ Sinkronkan Data</button>
+          <button class="btn btn-light" onclick="exportCSV()">⬇ Export CSV</button>
+          <button class="btn btn-coral" onclick="openPayloadPreview()">⚙ Cek Endpoint &amp; Payload</button>
+        </div>
+      </div>
+
+      <!-- ANIMATED T-REX MASCOT -->
+      <div class="trex-stage" id="trexStage">
+        <div class="trex-bubble" id="trexBubble">Siap coating! Rawr!</div>
+        <svg class="trex-svg" viewBox="0 0 190 135" aria-label="Animasi T-Rex">
+          <ellipse cx="106" cy="122" rx="46" ry="8" fill="rgba(15,41,66,0.22)" />
+          <g class="trex-leg-left">
+            <rect x="88" y="94" width="16" height="24" rx="7" fill="#ffb703" />
+            <path d="M88 113 h24 a4 4 0 0 1 0 8 H88 z" fill="#fb8500" />
+          </g>
+          <g class="trex-leg-right">
+            <rect x="114" y="94" width="16" height="24" rx="7" fill="#ffd166" />
+            <path d="M114 113 h24 a4 4 0 0 1 0 8 H114 z" fill="#fb8500" />
+          </g>
+          <g class="trex-body-group">
+            <path class="trex-tail" d="M74 82 Q34 78 16 56 Q36 62 76 68 Z" fill="#06d6a0" />
+            <path d="M70 68 Q94 46 128 52 Q142 56 142 78 Q138 102 104 103 Q74 103 70 68 Z" fill="#06d6a0" />
+            <path d="M108 62 Q132 64 134 88 Q122 100 104 99 Q96 82 108 62 Z" fill="#b8f2e6" />
+            <!-- Tiny arms -->
+            <path d="M134 74 L148 79 L143 86" fill="none" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Head -->
+            <path d="M112 24 Q148 18 168 32 Q176 40 172 52 L144 55 L138 64 L112 58 Z" fill="#06d6a0" />
+            <!-- Teeth -->
+            <polygon points="148,53 152,59 156,53" fill="#fff" />
+            <polygon points="160,52 164,58 168,52" fill="#fff" />
+            <!-- Eye -->
+            <g class="trex-eye">
+              <circle cx="144" cy="36" r="7" fill="#fff" />
+              <circle cx="146" cy="36" r="3.8" fill="#0f2942" />
+              <circle cx="147.5" cy="34.5" r="1.4" fill="#fff" />
+            </g>
+            <!-- Spikes -->
+            <polygon points="84,56 90,44 96,55" fill="#fb5607" />
+            <polygon points="100,47 107,35 113,47" fill="#ffb703" />
+          </g>
+        </svg>
+        <button class="trex-toggle" id="trexToggleBtn" onclick="toggleTrex()">⏸ Pause T-Rex</button>
+      </div>
+    </header>
+
+    <!-- KPI CARDS -->
+    <section class="kpi-grid">
+      <div class="kpi-card kpi-teal">
+        <div class="kpi-label">Total Baris Data</div>
+        <div class="kpi-value" id="kpiCount">0</div>
+        <div class="kpi-note">Tersimpan di tabel &amp; cache</div>
+      </div>
+      <div class="kpi-card kpi-amber">
+        <div class="kpi-label">Total Deposit</div>
+        <div class="kpi-value" id="kpiDeposit">0</div>
+        <div class="kpi-note">Akumulasi deposit produk</div>
+      </div>
+      <div class="kpi-card kpi-coral">
+        <div class="kpi-label">Total Sudah Dicoating</div>
+        <div class="kpi-value" id="kpiCoated">0</div>
+        <div class="kpi-note">Gabungan Shift S1 + S2 + S3</div>
+      </div>
+      <div class="kpi-card kpi-indigo">
+        <div class="kpi-label">Rencana Coating (Kg)</div>
+        <div class="kpi-value" id="kpiPlanKg">0</div>
+        <div class="kpi-note">Target rencana coating</div>
+      </div>
+    </section>
+
+    <!-- FORM INPUT -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">
+          Input Rencana Coating
+          <span class="pill" id="formModePill">Mode: Tambah Baru</span>
+        </h2>
+        <button class="btn btn-outline btn-sm" onclick="resetForm()">Reset Form</button>
+      </div>
+
+      <form id="coatingForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="editId" />
+        <div class="form-sections">
+          <!-- Identitas & Bahan -->
+          <div class="section-box">
+            <h3 class="section-title">1. Identitas &amp; Bahan</h3>
+            <div class="field-grid">
+              <div>
+                <label for="tanggal">Tanggal</label>
+                <input type="date" id="tanggal" required onchange="autoHari()" />
+              </div>
+              <div>
+                <label for="hari">Hari</label>
+                <input type="text" id="hari" placeholder="Otomatis / Manual" />
+              </div>
+              <div class="field-full">
+                <label for="namaProduk">Nama Produk</label>
+                <select id="namaProduk" required onchange="toggleCustomProduct()">
+                  <option value="MINIMONZ 3D 5.0 GR/OC">MINIMONZ 3D 5.0 GR/OC</option>
+                  <option value="3D ZAURUS 5.0 GR/OC">3D ZAURUS 5.0 GR/OC</option>
+                  <option value="__CUSTOM__">+ Produk Lainnya...</option>
+                </select>
+                <input type="text" id="produkCustom" placeholder="Ketik nama produk baru..." style="display:none; margin-top:8px;" />
+              </div>
+              <div>
+                <label for="kodetrace">Kodetrace</label>
+                <input type="text" id="kodetrace" placeholder="Contoh: TRC-001" />
+              </div>
+              <div>
+                <label for="beratBasah">Berat Basah</label>
+                <input type="number" step="any" id="beratBasah" placeholder="0" />
+              </div>
+              <div>
+                <label for="dryingTime">Drying Time</label>
+                <input type="text" id="dryingTime" placeholder="Contoh: 45 mnt" />
+              </div>
+              <div>
+                <label for="totalDeposit">Total Deposit</label>
+                <input type="number" step="any" id="totalDeposit" placeholder="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Total Sudah Dicoating -->
+          <div class="section-box amber-box">
+            <h3 class="section-title">2. Total Sudah Dicoating</h3>
+            <div class="field-grid">
+              <div>
+                <label for="s1">Shift S1</label>
+                <input type="number" step="any" id="s1" value="0" oninput="calcTotalCoated()" />
+              </div>
+              <div>
+                <label for="s2">Shift S2</label>
+                <input type="number" step="any" id="s2" value="0" oninput="calcTotalCoated()" />
+              </div>
+              <div>
+                <label for="s3">Shift S3</label>
+                <input type="number" step="any" id="s3" value="0" oninput="calcTotalCoated()" />
+              </div>
+              <div>
+                <label for="totalCoated">Total (S1+S2+S3)</label>
+                <input type="number" step="any" id="totalCoated" readonly value="0" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Rencana Coating -->
+          <div class="section-box coral-box">
+            <h3 class="section-title">3. Rencana Coating</h3>
+            <div class="field-grid">
+              <div>
+                <label for="rencanaKg">Kg</label>
+                <input type="number" step="any" id="rencanaKg" placeholder="0" />
+              </div>
+              <div>
+                <label for="rencanaTanggal">Tanggal Rencana</label>
+                <input type="date" id="rencanaTanggal" />
+              </div>
+              <div>
+                <label for="rencanaJam">Jam</label>
+                <input type="time" id="rencanaJam" />
+              </div>
+              <div>
+                <label for="jamKe">Jam Ke</label>
+                <input type="number" min="1" id="jamKe" placeholder="1" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <div style="font-size: 13px; color: var(--muted);">
+            Endpoint aktif: <code id="endpointLabel"></code>
+          </div>
+          <button type="submit" class="btn btn-amber" id="submitBtn">💾 Simpan &amp; Kirim ke Apps Script</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- TABLE -->
+    <section class="card">
+      <div class="card-head">
+        <h2 class="card-title">Rekap Rencana Coating</h2>
+        <div class="toolbar">
+          <input type="search" id="searchInput" placeholder="Cari produk / kodetrace / hari..." oninput="renderTable()" />
+          <select id="filterProduk" onchange="renderTable()">
+            <option value="">Semua Produk</option>
+            <option value="MINIMONZ 3D 5.0 GR/OC">MINIMONZ 3D 5.0 GR/OC</option>
+            <option value="3D ZAURUS 5.0 GR/OC">3D ZAURUS 5.0 GR/OC</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th rowspan="2">Hari</th>
+              <th rowspan="2">Tanggal</th>
+              <th rowspan="2">Nama Produk</th>
+              <th rowspan="2">Kodetrace</th>
+              <th rowspan="2">Berat Basah</th>
+              <th rowspan="2">Drying Time</th>
+              <th rowspan="2">Total Deposit</th>
+              <th colspan="4">Total Sudah Dicoating</th>
+              <th colspan="4">Rencana Coating</th>
+              <th rowspan="2">Aksi</th>
+            </tr>
+            <tr>
+              <th>S1</th>
+              <th>S2</th>
+              <th>S3</th>
+              <th>Total</th>
+              <th>Kg</th>
+              <th>Tanggal</th>
+              <th>Jam</th>
+              <th>Jam Ke</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DEPLOY GUIDE -->
+    <details>
+      <summary>Panduan Deploy ke GitHub Pages &amp; Contoh Kode Apps Script (Code.gs)</summary>
+      <ol style="line-height:1.7; color:var(--muted); margin-top:12px;">
+        <li>Buat repository baru di GitHub, lalu upload file ini sebagai <strong>index.html</strong>.</li>
+        <li>Buka <strong>Settings → Pages</strong>, pilih branch <code>main</code> dan folder <code>/(root)</code>, lalu Save.</li>
+        <li>Pastikan Web App Google Apps Script di-deploy dengan akses <strong>Anyone</strong> agar bisa diakses dari browser.</li>
+      </ol>
+      <pre>function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('Sheet1') || ss.getSheets()[0];
+  const values = sh.getDataRange().getValues();
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: values }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = ss.getSheetByName('Sheet1') || ss.getSheets()[0];
+  const data = JSON.parse(e.postData.contents || '{}');
+  const s1 = Number(data.s1 || 0), s2 = Number(data.s2 || 0), s3 = Number(data.s3 || 0);
+  const total = s1 + s2 + s3;
+  sh.appendRow([
+    data.hari || '', data.tanggal || '', data.namaProduk || '',
+    data.kodetrace || '', data.beratBasah || '', data.dryingTime || '',
+    data.totalDeposit || '', s1, s2, s3, total,
+    data.rencanaKg || '', data.rencanaTanggal || '', data.rencanaJam || '', data.jamKe || ''
+  ]);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+    </details>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybtlYxXxPjmEBZpvN1jHBqqXdyI9CP7BDIU8WyEPRITDysFD3WMO-sNzYigK7fWjY/exec";
+    const STORAGE_KEY = "rencana_coating_starchless_v1";
+
+    document.getElementById("endpointLabel").textContent = APPS_SCRIPT_URL;
+
+    const HARI_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+    let rows = loadLocalRows();
+
+    function loadLocalRows() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return [
+        {
+          id: "sample-1",
+          hari: "Rabu",
+          tanggal: "2026-12-30",
+          namaProduk: "MINIMONZ 3D 5.0 GR/OC",
+          kodetrace: "TRC-M01",
+          beratBasah: 120,
+          dryingTime: "40 mnt",
+          totalDeposit: 115,
+          s1: 40, s2: 35, s3: 30, totalCoated: 105,
+          rencanaKg: 110, rencanaTanggal: "2026-12-30", rencanaJam: "09:00", jamKe: 1
+        },
+        {
+          id: "sample-2",
+          hari: "Rabu",
+          tanggal: "2026-12-30",
+          namaProduk: "3D ZAURUS 5.0 GR/OC",
+          kodetrace: "TRC-Z01",
+          beratBasah: 95,
+          dryingTime: "35 mnt",
+          totalDeposit: 92,
+          s1: 30, s2: 30, s3: 25, totalCoated: 85,
+          rencanaKg: 90, rencanaTanggal: "2026-12-30", rencanaJam: "13:00", jamKe: 2
+        }
+      ];
+    }
+
+    function saveLocalRows() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function triggerTrexMood(text, happy = false) {
+      const stage = document.getElementById("trexStage");
+      const bubble = document.getElementById("trexBubble");
+      bubble.textContent = text;
+      if (happy) {
+        stage.classList.add("trex-happy");
+        setTimeout(() => stage.classList.remove("trex-happy"), 1800);
+      }
+    }
+
+    function toggleTrex() {
+      const stage = document.getElementById("trexStage");
+      const btn = document.getElementById("trexToggleBtn");
+      stage.classList.toggle("paused");
+      btn.textContent = stage.classList.contains("paused") ? "▶ Play T-Rex" : "⏸ Pause T-Rex";
+    }
+
+    function autoHari() {
+      const val = document.getElementById("tanggal").value;
+      if (!val) return;
+      const d = new Date(val + "T00:00:00");
+      if (!isNaN(d)) document.getElementById("hari").value = HARI_ID[d.getDay()];
+    }
+
+    function toggleCustomProduct() {
+      const sel = document.getElementById("namaProduk");
+      const custom = document.getElementById("produkCustom");
+      custom.style.display = sel.value === "__CUSTOM__" ? "block" : "none";
+      if (sel.value === "__CUSTOM__") custom.focus();
+    }
+
+    function calcTotalCoated() {
+      const s1 = Number(document.getElementById("s1").value || 0);
+      const s2 = Number(document.getElementById("s2").value || 0);
+      const s3 = Number(document.getElementById("s3").value || 0);
+      document.getElementById("totalCoated").value = s1 + s2 + s3;
+    }
+
+    function getFormData() {
+      const selProd = document.getElementById("namaProduk").value;
+      const namaProduk = selProd === "__CUSTOM__"
+        ? (document.getElementById("produkCustom").value.trim() || "PRODUK CUSTOM")
+        : selProd;
+      const s1 = Number(document.getElementById("s1").value || 0);
+      const s2 = Number(document.getElementById("s2").value || 0);
+      const s3 = Number(document.getElementById("s3").value || 0);
+
+      return {
+        id: document.getElementById("editId").value || ("row-" + Date.now()),
+        hari: document.getElementById("hari").value.trim(),
+        tanggal: document.getElementById("tanggal").value,
+        namaProduk,
+        kodetrace: document.getElementById("kodetrace").value.trim(),
+        beratBasah: Number(document.getElementById("beratBasah").value || 0),
+        dryingTime: document.getElementById("dryingTime").value.trim(),
+        totalDeposit: Number(document.getElementById("totalDeposit").value || 0),
+        s1, s2, s3,
+        totalCoated: s1 + s2 + s3,
+        rencanaKg: Number(document.getElementById("rencanaKg").value || 0),
+        rencanaTanggal: document.getElementById("rencanaTanggal").value,
+        rencanaJam: document.getElementById("rencanaJam").value,
+        jamKe: document.getElementById("jamKe").value
+      };
+    }
+
+    async function handleSubmit(e) {
+      e.preventDefault();
+      const item = getFormData();
+      const editId = document.getElementById("editId").value;
+
+      if (editId) {
+        rows = rows.map(r => r.id === editId ? item : r);
+        showToast("Data diperbarui di tabel lokal.");
+      } else {
+        rows.unshift(item);
+        showToast("Data disimpan & dikirim ke Apps Script...");
+      }
+      saveLocalRows();
+      renderTable();
+      resetForm();
+      triggerTrexMood("Mantap! Tersimpan!", true);
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(item)
+        });
+        setConnectionStatus(true, "Terkirim ke Apps Script");
+      } catch (_) {
+        setConnectionStatus(false, "Mode Offline / Cache Lokal");
+      }
+    }
+
+    function editRow(id) {
+      const r = rows.find(x => x.id === id);
+      if (!r) return;
+      document.getElementById("editId").value = r.id;
+      document.getElementById("hari").value = r.hari || "";
+      document.getElementById("tanggal").value = r.tanggal || "";
+      const sel = document.getElementById("namaProduk");
+      const exists = Array.from(sel.options).some(o => o.value === r.namaProduk);
+      if (exists) {
+        sel.value = r.namaProduk;
+        document.getElementById("produkCustom").style.display = "none";
+      } else {
+        sel.value = "__CUSTOM__";
+        const c = document.getElementById("produkCustom");
+        c.style.display = "block";
+        c.value = r.namaProduk;
+      }
+      document.getElementById("kodetrace").value = r.kodetrace || "";
+      document.getElementById("beratBasah").value = r.beratBasah ?? "";
+      document.getElementById("dryingTime").value = r.dryingTime || "";
+      document.getElementById("totalDeposit").value = r.totalDeposit ?? "";
+      document.getElementById("s1").value = r.s1 ?? 0;
+      document.getElementById("s2").value = r.s2 ?? 0;
+      document.getElementById("s3").value = r.s3 ?? 0;
+      calcTotalCoated();
+      document.getElementById("rencanaKg").value = r.rencanaKg ?? "";
+      document.getElementById("rencanaTanggal").value = r.rencanaTanggal || "";
+      document.getElementById("rencanaJam").value = r.rencanaJam || "";
+      document.getElementById("jamKe").value = r.jamKe ?? "";
+      document.getElementById("formModePill").textContent = "Mode: Edit Data";
+      document.getElementById("submitBtn").textContent = "✏️ Update Data";
+      window.scrollTo({ top: 260, behavior: "smooth" });
+    }
+
+    function deleteRow(id) {
+      if (!confirm("Hapus baris ini dari tampilan lokal?")) return;
+      rows = rows.filter(r => r.id !== id);
+      saveLocalRows();
+      renderTable();
+      showToast("Baris dihapus.");
+    }
+
+    function resetForm() {
+      document.getElementById("coatingForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("produkCustom").style.display = "none";
+      document.getElementById("formModePill").textContent = "Mode: Tambah Baru";
+      document.getElementById("submitBtn").textContent = "💾 Simpan & Kirim ke Apps Script";
+      const today = new Date().toISOString().slice(0, 10);
+      document.getElementById("tanggal").value = today;
+      document.getElementById("rencanaTanggal").value = today;
+      autoHari();
+      calcTotalCoated();
+    }
+
+    function setConnectionStatus(ok, label) {
+      const dot = document.getElementById("statusDot");
+      const txt = document.getElementById("statusText");
+      dot.classList.toggle("offline", !ok);
+      txt.textContent = label;
+    }
+
+    async function syncFromSheet() {
+      triggerTrexMood("Mencari data...", false);
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, { method: "GET" });
+        const json = await res.json();
+        if (json && Array.isArray(json.rows) && json.rows.length > 7) {
+          const parsed = json.rows.slice(7).filter(r => r[2]).map((r, idx) => {
+            const s1 = Number(r[10] || 0), s2 = Number(r[11] || 0), s3 = Number(r[12] || 0);
+            return {
+              id: "sheet-" + idx,
+              hari: r[0] || "",
+              tanggal: r[1] || "",
+              namaProduk: r[2] || "",
+              kodetrace: r[6] || "",
+              beratBasah: Number(r[7] || 0),
+              dryingTime: r[8] || "",
+              totalDeposit: Number(r[9] || 0),
+              s1, s2, s3,
+              totalCoated: Number(r[13] || (s1 + s2 + s3)),
+              rencanaKg: Number(r[14] || 0),
+              rencanaTanggal: r[15] || "",
+              rencanaJam: r[16] || "",
+              jamKe: r[17] || ""
+            };
+          });
+          if (parsed.length) {
+            rows = parsed;
+            saveLocalRows();
+            renderTable();
+            setConnectionStatus(true, "Sinkron dengan Sheet1");
+            triggerTrexMood("Data sinkron!", true);
+            showToast("Berhasil sinkron " + parsed.length + " baris.");
+            return;
+          }
+        }
+        setConnectionStatus(true, "Terhubung (Sheet kosong)");
+        showToast("Terhubung ke Apps Script.");
+      } catch (_) {
+        setConnectionStatus(false, "Cache Lokal (CORS/Offline)");
+        triggerTrexMood("Pakai cache dulu!", false);
+        showToast("Menampilkan cache lokal (cek izin akses Apps Script jika perlu).");
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const prod = document.getElementById("filterProduk").value;
+
+      const filtered = rows.filter(r => {
+        const matchProd = !prod || r.namaProduk === prod;
+        const matchQ = !q || [r.hari, r.tanggal, r.namaProduk, r.kodetrace, r.dryingTime]
+          .some(v => String(v || "").toLowerCase().includes(q));
+        return matchProd && matchQ;
+      });
+
+      const tbody = document.getElementById("tableBody");
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="16" style="padding:24px; color:#526b82;">Belum ada data yang sesuai filter.</td></tr>';
+      } else {
+        tbody.innerHTML = filtered.map(r => {
+          const total = Number(r.totalCoated ?? ((r.s1 || 0) + (r.s2 || 0) + (r.s3 || 0)));
+          return `
+            <tr>
+              <td>${esc(r.hari)}</td>
+              <td>${esc(r.tanggal)}</td>
+              <td class="td-left">${esc(r.namaProduk)}</td>
+              <td>${esc(r.kodetrace)}</td>
+              <td>${num(r.beratBasah)}</td>
+              <td>${esc(r.dryingTime)}</td>
+              <td>${num(r.totalDeposit)}</td>
+              <td>${num(r.s1)}</td>
+              <td>${num(r.s2)}</td>
+              <td>${num(r.s3)}</td>
+              <td class="td-total">${num(total)}</td>
+              <td>${num(r.rencanaKg)}</td>
+              <td>${esc(r.rencanaTanggal)}</td>
+              <td>${esc(r.rencanaJam)}</td>
+              <td>${esc(r.jamKe)}</td>
+              <td>
+                <button class="btn btn-outline btn-sm" onclick="editRow('${r.id}')">Edit</button>
+                <button class="btn btn-coral btn-sm" onclick="deleteRow('${r.id}')">Hapus</button>
+              </td>
+            </tr>
+          `;
+        }).join("");
+      }
+
+      // KPIs
+      document.getElementById("kpiCount").textContent = filtered.length;
+      document.getElementById("kpiDeposit").textContent = num(filtered.reduce((a, b) => a + Number(b.totalDeposit || 0), 0));
+      document.getElementById("kpiCoated").textContent = num(filtered.reduce((a, b) => a + Number(b.totalCoated || ((b.s1||0)+(b.s2||0)+(b.s3||0))), 0));
+      document.getElementById("kpiPlanKg").textContent = num(filtered.reduce((a, b) => a + Number(b.rencanaKg || 0), 0));
+    }
+
+    function exportCSV() {
+      const headers = [
+        "Hari","Tanggal","Nama Produk","Kodetrace","Berat Basah","Drying Time","Total Deposit",
+        "S1","S2","S3","Total Sudah Dicoating","Rencana Kg","Rencana Tanggal","Jam","Jam Ke"
+      ];
+      const lines = [headers.join(",")];
+      rows.forEach(r => {
+        const total = Number(r.totalCoated ?? ((r.s1||0)+(r.s2||0)+(r.s3||0)));
+        const vals = [
+          r.hari, r.tanggal, r.namaProduk, r.kodetrace, r.beratBasah, r.dryingTime, r.totalDeposit,
+          r.s1, r.s2, r.s3, total, r.rencanaKg, r.rencanaTanggal, r.rencanaJam, r.jamKe
+        ].map(v => `"${String(v ?? "").replace(/"/g, '""')}"`);
+        lines.push(vals.join(","));
+      });
+      const blob = new Blob([lines.join("
+")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rencana-coating-starchless.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV berhasil diunduh.");
+    }
+
+    function openPayloadPreview() {
+      const sample = getFormData();
+      alert("Endpoint:
+" + APPS_SCRIPT_URL + "
+
+Contoh Payload JSON:
+" + JSON.stringify(sample, null, 2));
+    }
+
+    function esc(v) {
+      return String(v ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+    function num(v) {
+      const n = Number(v || 0);
+      return Number.isInteger(n) ? n.toLocaleString("id-ID") : n.toLocaleString("id-ID", { maximumFractionDigits: 2 });
+    }
+
+    resetForm();
+    renderTable();
+    syncFromSheet();
+  </script>
+</body>
+</html>
